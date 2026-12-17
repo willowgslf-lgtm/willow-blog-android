@@ -1,3 +1,5 @@
+val ciVersionCode = System.getenv("VERSION_CODE")?.toIntOrNull() ?: 1
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -13,7 +15,7 @@ android {
         applicationId = "io.github.willowgslf.myblog"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
+        versionCode = ciVersionCode
         versionName = "1.0.0"
     }
 
