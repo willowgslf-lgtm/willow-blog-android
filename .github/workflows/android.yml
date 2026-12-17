@@ -9,6 +9,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: android-release-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -55,6 +59,7 @@ jobs:
             --title "最新测试版" \
             --notes "$NOTES" \
             || gh release upload latest willow-blog-latest.apk --clobber
+          gh release edit latest --prerelease=false --latest
 
       - name: Publish version release
         if: startsWith(github.ref, 'refs/tags/v')
