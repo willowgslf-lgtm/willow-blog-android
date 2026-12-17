@@ -2,6 +2,7 @@ package io.github.willowgslf.myblog.ui
 
 import android.content.Intent
 import android.net.Uri
+import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -26,8 +27,8 @@ fun AboutScreen(modifier: Modifier = Modifier) {
     val context = LocalContext.current
 
     fun openUrl(url: String) {
-        runCatching {
-            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+        if (!ExternalLinks.open(context, url)) {
+            Toast.makeText(context, "没有找到可打开此链接的浏览器", Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -52,7 +53,7 @@ fun AboutScreen(modifier: Modifier = Modifier) {
                         "原生 Android 阅读端。文章来自博客公开接口，隐藏文章和草稿不会出现在 App 中。",
                         color = MaterialTheme.colorScheme.secondary,
                     )
-                    Text("版本 1.0.0", style = MaterialTheme.typography.labelMedium)
+                    Text("版本 1.0.1", style = MaterialTheme.typography.labelMedium)
                 }
             }
         }
@@ -63,6 +64,15 @@ fun AboutScreen(modifier: Modifier = Modifier) {
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Text("在浏览器中打开博客")
+            }
+        }
+
+        item {
+            OutlinedButton(
+                onClick = { openUrl(BlogApi.MOLAN_ARCHIVE_URL) },
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text("末栏剧情档案站")
             }
         }
 
