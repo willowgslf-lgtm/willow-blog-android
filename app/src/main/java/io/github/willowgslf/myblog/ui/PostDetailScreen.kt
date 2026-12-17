@@ -1,8 +1,7 @@
 package io.github.willowgslf.myblog.ui
 
-import android.content.Intent
-import android.net.Uri
 import android.text.method.LinkMovementMethod
+import android.widget.Toast
 import android.widget.TextView
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -27,7 +26,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import io.github.willowgslf.myblog.data.BlogApi
+import io.noties.markwon.AbstractMarkwonPlugin
 import io.noties.markwon.Markwon
+import io.noties.markwon.MarkwonConfiguration
 import io.noties.markwon.ext.strikethrough.StrikethroughPlugin
 import io.noties.markwon.ext.tables.TablePlugin
 import io.noties.markwon.ext.tasklist.TaskListPlugin
@@ -63,6 +64,20 @@ fun PostDetailScreen(
                     .usePlugin(StrikethroughPlugin.create())
                     .usePlugin(TaskListPlugin.create(context))
                     .usePlugin(ImagesPlugin.create())
+                    .usePlugin(object : AbstractMarkwonPlugin() {
+                        override fun configureConfiguration(builder: MarkwonConfiguration.Builder) {
+                            builder.linkResolver { view, link ->
+                                val opened = ExternalLinks.open(view.context, link)
+                                if (!opened) {
+                                    Toast.makeText(
+                                        view.context,
+                                        "没有找到可打开此链接的浏览器",
+                                        Toast.LENGTH_SHORT,
+                                    ).show()
+                                }
+                            }
+                        }
+                    })
                     .build()
             }
 
@@ -106,8 +121,9 @@ fun PostDetailScreen(
                     modifier = Modifier.fillMaxWidth(),
                     factory = { ctx ->
                         TextView(ctx).apply {
-                            movementMethod = LinkMovementMethod.getInstance()
+                            // setTextIsSelectable 会替换 MovementMethod，必须在其后恢复链接点击。
                             setTextIsSelectable(true)
+                            movementMethod = LinkMovementMethod.getInstance()
                             textSize = 16f
                             setLineSpacing(0f, 1.75f)
                         }
@@ -120,8 +136,8 @@ fun PostDetailScreen(
                 OutlinedButton(
                     onClick = {
                         val url = BlogApi.postWebUrl(post.url)
-                        runCatching {
-                            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                        if (!ExternalLinks.open(context, url)) {
+                            Toast.makeText(context, "没有找到可打开原文的浏览器", Toast.LENGTH_SHORT).show()
                         }
                     },
                     modifier = Modifier.fillMaxWidth(),
