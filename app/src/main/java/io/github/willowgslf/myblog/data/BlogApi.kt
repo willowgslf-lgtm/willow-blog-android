@@ -10,6 +10,7 @@ object BlogApi {
     const val BASE_URL: String = "https://willowgslf-lgtm.github.io/my-blog/"
     const val WEB_URL: String = "https://willowgslf-lgtm.github.io/my-blog/"
     const val GITHUB_URL: String = "https://github.com/willowgslf-lgtm/my-blog"
+    const val MOLAN_ARCHIVE_URL: String = "https://willowgslf-lgtm.github.io/molan-arg-archive/"
     const val ANDROID_RELEASES_URL: String =
         "https://github.com/willowgslf-lgtm/willow-blog-android/releases"
     const val ANDROID_LATEST_APK_URL: String =
@@ -29,7 +30,8 @@ object BlogApi {
     fun listUrl(): String = "${BASE_URL}api/posts.json"
 
     fun detailUrl(id: String): String {
-        val encoded = URLEncoder.encode(id, "UTF-8").replace("+", "%20")
+        val encoded = URLEncoder.encode(id, "UTF-8")
+            .replace("+", "%20")
         return "${BASE_URL}api/posts/$encoded.json"
     }
 
