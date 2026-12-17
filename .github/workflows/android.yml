@@ -29,6 +29,8 @@ jobs:
           gradle-version: '8.11.1'
 
       - name: Build debug APK
+        env:
+          VERSION_CODE: ${{ github.run_number }}
         run: gradle assembleDebug --no-daemon --stacktrace
 
       - name: Upload APK artifact
@@ -52,7 +54,6 @@ jobs:
             --target "${GITHUB_SHA}" \
             --title "最新测试版" \
             --notes "$NOTES" \
-            --prerelease \
             || gh release upload latest willow-blog-latest.apk --clobber
 
       - name: Publish version release
