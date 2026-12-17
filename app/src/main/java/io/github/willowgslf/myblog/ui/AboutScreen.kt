@@ -67,11 +67,29 @@ fun AboutScreen(modifier: Modifier = Modifier) {
         }
 
         item {
+            Button(
+                onClick = { openUrl(BlogApi.ANDROID_LATEST_APK_URL) },
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text("下载最新 APK")
+            }
+        }
+
+        item {
+            OutlinedButton(
+                onClick = { openUrl(BlogApi.ANDROID_RELEASES_URL) },
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text("更新记录与所有版本")
+            }
+        }
+
+        item {
             OutlinedButton(
                 onClick = { openUrl(BlogApi.GITHUB_URL) },
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                Text("GitHub 仓库")
+                Text("博客源码仓库")
             }
         }
 

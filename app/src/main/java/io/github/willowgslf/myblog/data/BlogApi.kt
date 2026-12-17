@@ -10,6 +10,10 @@ object BlogApi {
     const val BASE_URL: String = "https://willowgslf-lgtm.github.io/my-blog/"
     const val WEB_URL: String = "https://willowgslf-lgtm.github.io/my-blog/"
     const val GITHUB_URL: String = "https://github.com/willowgslf-lgtm/my-blog"
+    const val ANDROID_RELEASES_URL: String =
+        "https://github.com/willowgslf-lgtm/willow-blog-android/releases"
+    const val ANDROID_LATEST_APK_URL: String =
+        "https://github.com/willowgslf-lgtm/willow-blog-android/releases/download/latest/willow-blog-latest.apk"
     const val FEEDBACK_EMAIL: String = "willogslf@gmail.com"
 
     private val client = OkHttpClient.Builder()
