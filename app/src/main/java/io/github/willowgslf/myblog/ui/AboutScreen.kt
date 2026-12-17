@@ -1,0 +1,87 @@
+package io.github.willowgslf.myblog.ui
+
+import android.content.Intent
+import android.net.Uri
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import io.github.willowgslf.myblog.data.BlogApi
+
+@Composable
+fun AboutScreen(modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+
+    fun openUrl(url: String) {
+        runCatching {
+            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+        }
+    }
+
+    fun sendFeedback() {
+        val intent = Intent(Intent.ACTION_SENDTO).apply {
+            data = Uri.parse("mailto:${BlogApi.FEEDBACK_EMAIL}")
+            putExtra(Intent.EXTRA_SUBJECT, "willowLX 博客 App 反馈")
+        }
+        runCatching { context.startActivity(intent) }
+    }
+
+    LazyColumn(
+        modifier = modifier.fillMaxSize(),
+        contentPadding = PaddingValues(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        item {
+            Card(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("willowLX博客", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                    Text(
+                        "原生 Android 阅读端。文章来自博客公开接口，隐藏文章和草稿不会出现在 App 中。",
+                        color = MaterialTheme.colorScheme.secondary,
+                    )
+                    Text("版本 1.0.0", style = MaterialTheme.typography.labelMedium)
+                }
+            }
+        }
+
+        item {
+            Button(
+                onClick = { openUrl(BlogApi.WEB_URL) },
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text("在浏览器中打开博客")
+            }
+        }
+
+        item {
+            OutlinedButton(
+                onClick = { openUrl(BlogApi.GITHUB_URL) },
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text("GitHub 仓库")
+            }
+        }
+
+        item {
+            OutlinedButton(
+                onClick = ::sendFeedback,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text("反馈邮箱：${BlogApi.FEEDBACK_EMAIL}")
+            }
+        }
+    }
+}
