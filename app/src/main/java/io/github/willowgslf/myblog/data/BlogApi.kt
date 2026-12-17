@@ -15,6 +15,8 @@ object BlogApi {
         "https://github.com/willowgslf-lgtm/willow-blog-android/releases"
     const val ANDROID_LATEST_APK_URL: String =
         "https://github.com/willowgslf-lgtm/willow-blog-android/releases/download/latest/willow-blog-latest.apk"
+    const val UPDATE_JSON_URL: String =
+        "https://github.com/willowgslf-lgtm/willow-blog-android/releases/latest/download/version.json"
     const val FEEDBACK_EMAIL: String = "willogslf@gmail.com"
 
     private val client = OkHttpClient.Builder()
@@ -47,6 +49,10 @@ object BlogApi {
 
     fun fetchPost(id: String): PostDetail {
         return json.decodeFromString(PostDetail.serializer(), getString(detailUrl(id)))
+    }
+
+    fun fetchUpdateInfo(): UpdateInfo {
+        return json.decodeFromString(UpdateInfo.serializer(), getString(UPDATE_JSON_URL))
     }
 
     private fun getString(url: String): String {

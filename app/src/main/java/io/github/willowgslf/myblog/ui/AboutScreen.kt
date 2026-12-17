@@ -23,7 +23,11 @@ import androidx.compose.ui.unit.dp
 import io.github.willowgslf.myblog.data.BlogApi
 
 @Composable
-fun AboutScreen(modifier: Modifier = Modifier) {
+fun AboutScreen(
+    onCheckUpdate: () -> Unit,
+    checkingUpdate: Boolean,
+    modifier: Modifier = Modifier,
+) {
     val context = LocalContext.current
 
     fun openUrl(url: String) {
@@ -53,7 +57,7 @@ fun AboutScreen(modifier: Modifier = Modifier) {
                         "原生 Android 阅读端。文章来自博客公开接口，隐藏文章和草稿不会出现在 App 中。",
                         color = MaterialTheme.colorScheme.secondary,
                     )
-                    Text("版本 1.0.1", style = MaterialTheme.typography.labelMedium)
+                    Text("版本 1.0.2", style = MaterialTheme.typography.labelMedium)
                 }
             }
         }
@@ -78,10 +82,20 @@ fun AboutScreen(modifier: Modifier = Modifier) {
 
         item {
             Button(
+                onClick = onCheckUpdate,
+                enabled = !checkingUpdate,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(if (checkingUpdate) "正在检查更新…" else "检查应用更新")
+            }
+        }
+
+        item {
+            OutlinedButton(
                 onClick = { openUrl(BlogApi.ANDROID_LATEST_APK_URL) },
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                Text("下载最新 APK")
+                Text("浏览器下载最新 APK")
             }
         }
 

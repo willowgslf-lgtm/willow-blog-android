@@ -16,6 +16,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -31,8 +32,15 @@ private enum class MainTab(val label: String) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun BlogApp(viewModel: BlogViewModel = viewModel()) {
+fun BlogApp(
+    viewModel: BlogViewModel = viewModel(),
+    updateViewModel: UpdateViewModel = viewModel(),
+) {
     var tabName by rememberSaveable { mutableStateOf(MainTab.HOME.name) }
+
+    LaunchedEffect(Unit) {
+        updateViewModel.checkUpdate(manual = false)
+    }
     val tab = runCatching { MainTab.valueOf(tabName) }.getOrDefault(MainTab.HOME)
     val detail = viewModel.detailState
 
@@ -109,8 +117,19 @@ fun BlogApp(viewModel: BlogViewModel = viewModel()) {
                     modifier = modifier,
                 )
 
-                MainTab.ABOUT -> AboutScreen(modifier = modifier)
+                MainTab.ABOUT -> AboutScreen(
+                    onCheckUpdate = { updateViewModel.checkUpdate(manual = true) },
+                    checkingUpdate = updateViewModel.state.checking,
+                    modifier = modifier,
+                )
             }
         }
+
+        UpdateHost(
+            state = updateViewModel.state,
+            onStartDownload = updateViewModel::startDownload,
+            onDismiss = updateViewModel::dismissUpdate,
+            onClearMessage = updateViewModel::clearMessage,
+        )
     }
 }
